@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хроники Древнего Мира: Путь Хранителя</title>
+    <style>
+        :root {
+            --bg: #1a1410;
+            --parchment: #f4e4c1;
+            --parchment-dark: #e8d5a3;
+            --gold: #c9a84c;
+            --gold-light: #e0c878;
+            --terracotta: #b8543a;
+            --emerald: #3a7d5a;
+            --lapis: #2a4f7c;
+            --text: #2c1f0e;
+            --text-light: #5a3e1b;
+            --success: #4caf50;
+            --error: #c0392b;
+            --card-bg: #fdf5e6;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --brass: #b5a06a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--bg);
+            background-image: radial-gradient(ellipse at 50% 0%, #2a1f10 0%, #0d0a05 70%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 Z' fill='none' stroke='%2333220a' stroke-width='0.5' opacity='0.3'/%3E%3C/svg%3E");
+            min-height: 100vh;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--parchment);
+            border-radius: 16px;
+            box-shadow: var(--shadow), 0 0 60px rgba(180, 130, 50, 0.15);
+            overflow: hidden;
+            border: 3px solid var(--brass);
+            position: relative;
+        }
+
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .header {
+            background: linear-gradient(180deg, #3d2613 0%, #2a1a0a 100%);
+            padding: 20px 30px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 10%;
+            width: 80%;
+            height: 1px;
+            background: var(--gold-light);
+            opacity: 0.6;
+        }
+        .header h1 {
+            color: var(--gold-light);
+            font-size: 2em;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            margin: 0;
+            font-variant: small-caps;
+        }
+        .header .subtitle {
+            color: #c9a84c;
+            font-size: 0.95em;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .progress-wrap {
+            padding: 12px 30px;
+            background: #e8d9b8;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #d4bf8a;
+        }
+        .progress-label {
+            font-weight: bold;
+            color: var(--text);
+            white-space: nowrap;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+        .progress-bar-outer {
+            flex: 1;
+            height: 14px;
+            background: #d4bf8a;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1px solid #b5965a;
+        }
+        .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a84c, #e0c878, #c9a84c);
+            border-radius: 7px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        .progress-percent {
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 0.9em;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .main-content {
+            padding: 25px 30px;
+            min-height: 400px;
+        }
+
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .start-screen .icon-big {
+            font-size: 5em;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+        .start-screen h2 {
+            color: var(--lapis);
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            font-variant: small-caps;
+            letter-spacing: 1px;
+        }
+        .start-screen p {
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(180deg, #c9a84c 0%, #a07c2e 100%);
+            color: #1a0f00;
+            border: 2px solid #8b6914;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: linear-gradient(180deg, #e0c878 0%, #b8963c 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn.small {
+            padding: 8px 16px;
+            font-size: 0.85em;
+        }
+
+        .set-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        @media (max-width: 700px) {
+            .set-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .set-card {
+            background: var(--card-bg);
+            border: 2px solid #d4bf8a;
+            border-radius: 10px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .set-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 16px rgba(180, 130, 40, 0.25);
+            transform: translateY(-2px);
+        }
+        .set-card.completed {
+            border-color: var(--emerald);
+            background: #e8f5e9;
+        }
+        .set-card.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 1.4em;
+            color: var(--emerald);
+            font-weight: bold;
+        }
+        .set-card .set-icon {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+        }
+        .set-card .set-title {
+            font-weight: bold;
+            color: var(--lapis);
+            font-variant: small-caps;
+            letter-spacing: 0.5px;
+        }
+
+        .matching-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 750px) {
+            .matching-container {
+                flex-direction: column;
+            }
+        }
+        .matching-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        .matching-column h3 {
+            text-align: center;
+            color: var(--lapis);
+            font-variant: small-caps;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .match-item {
+            background: var(--card-bg);
+            border: 2px solid #d4bf8a;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 6px 0;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.9em;
+            user-select: none;
+        }
+        .match-item:hover {
+            border-color: var(--gold);
+            background: #fffdf5;
+        }
+        .match-item.selected {
+            border-color: var(--gold);
+            background: #fff3cd;
+            box-shadow: 0 0 10px rgba(200, 160, 60, 0.5);
+            font-weight: bold;
+        }
+        .match-item.matched {
+            border-color: var(--emerald);
+            background: #d4edda;
+            cursor: default;
+            opacity: 0.7;
+            text-decoration: line-through;
+            text-decoration-color: #4caf50;
+        }
+        .match-item.wrong-flash {
+            animation: shake 0.5s;
+            border-color: var(--error) !important;
+            background: #fce4e4 !important;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-8px);
+            }
+            50% {
+                transform: translateX(8px);
+            }
+            75% {
+                transform: translateX(-4px);
+            }
+        }
+
+        .feedback-bar {
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-weight: bold;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .feedback-bar.success {
+            background: #d4edda;
+            color: #1b5e20;
+        }
+        .feedback-bar.error {
+            background: #fce4e4;
+            color: #8b0000;
+        }
+
+        .event-stage {
+            padding: 10px 0;
+        }
+        .event-stage h2 {
+            color: var(--lapis);
+            font-variant: small-caps;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .event-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .timeline-slot {
+            background: #fdf5e6;
+            border: 2px dashed #d4bf8a;
+            border-radius: 8px;
+            padding: 12px 16px;
+            min-height: 44px;
+            text-align: center;
+            transition: all 0.2s;
+            color: #b0a080;
+            font-style: italic;
+            cursor: pointer;
+        }
+        .timeline-slot.filled {
+            border-style: solid;
+            border-color: var(--lapis);
+            color: var(--text);
+            font-style: normal;
+            background: #e8f0f8;
+        }
+        .timeline-slot:hover {
+            border-color: var(--gold);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .timeline-slot.wrong-slot {
+            border-color: var(--error) !important;
+            background: #fce4e4 !important;
+        }
+        .event-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        .event-chip {
+            background: var(--card-bg);
+            border: 2px solid #b5965a;
+            border-radius: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .event-chip:hover {
+            background: #fffdf5;
+            border-color: var(--gold);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .event-chip.selected {
+            border-color: var(--gold);
+            background: #fff3cd;
+            box-shadow: 0 0 12px rgba(200, 160, 60, 0.6);
+            font-weight: bold;
+            transform: scale(1.03);
+        }
+        .event-chip.used {
+            opacity: 0.35;
+            cursor: not-allowed;
+            text-decoration: line-through;
+            pointer-events: none;
+        }
+
+        .odd-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            max-width: 600px;
+            margin: 15px auto;
+        }
+        @media (max-width: 500px) {
+            .odd-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .odd-card {
+            background: var(--card-bg);
+            border: 2px solid #d4bf8a;
+            border-radius: 8px;
+            padding: 14px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+        .odd-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .odd-card.removed {
+            border-color: var(--error);
+            background: #fce4e4;
+            opacity: 0.5;
+            text-decoration: line-through;
+            cursor: default;
+        }
+        .odd-card.correct-remove {
+            border-color: var(--success) !important;
+            background: #d4edda !important;
+            opacity: 0.5;
+            text-decoration: line-through;
+            cursor: default;
+        }
+
+        .swipe-card {
+            max-width: 550px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            border: 2px solid var(--lapis);
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.5;
+            position: relative;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        .swipe-card.swipe-left {
+            transform: translateX(-120%);
+            opacity: 0;
+        }
+        .swipe-card.swipe-right {
+            transform: translateX(120%);
+            opacity: 0;
+        }
+        .swipe-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .swipe-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid;
+            font-size: 1.6em;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+        .swipe-btn.no {
+            border-color: #c0392b;
+            color: #c0392b;
+        }
+        .swipe-btn.no:hover {
+            background: #fce4e4;
+            transform: scale(1.1);
+        }
+        .swipe-btn.yes {
+            border-color: #27ae60;
+            color: #27ae60;
+        }
+        .swipe-btn.yes:hover {
+            background: #d4edda;
+            transform: scale(1.1);
+        }
+        .swipe-counter {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .final-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .final-screen .trophy {
+            font-size: 6em;
+            animation: bounce 1s ease infinite;
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        .final-screen h2 {
+            color: var(--gold);
+            font-size: 1.8em;
+            margin: 15px 0;
+            font-variant: small-caps;
+            letter-spacing: 2px;
+        }
+        .final-stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .stat-box {
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px 20px;
+            min-width: 100px;
+        }
+        .stat-box .stat-num {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--lapis);
+        }
+        .stat-box .stat-label {
+            font-size: 0.8em;
+            color: var(--text-light);
+            font-variant: small-caps;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        .toolbar-info {
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--text-light);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .reset-link {
+            color: var(--lapis);
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9em;
+            margin-top: 8px;
+            display: inline-block;
+        }
+        .reset-link:hover {
+            color: #1a3a5c;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <div class="header">
+            <h1>🏛️ Хроники Древнего Мира</h1>
+            <div class="subtitle">Путь Хранителя Знаний</div>
+        </div>
+
+        <div class="progress-wrap">
+            <span class="progress-label">Прогресс:</span>
+            <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="progressBar"></div>
+            </div>
+            <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <!-- Screen: Start -->
+            <div class="screen active" id="screenStart">
+                <div class="start-screen">
+                    <div class="icon-big">📜</div>
+                    <h2>Архив у Врат</h2>
+                    <p>Приветствую, Хранитель! Прежде чем ты получишь доступ к карте Древнего Мира, ты должен подтвердить знание всех определений. Пройди 6 сетов сопоставлений, чтобы открыть Врата Архива.</p>
+                    <p style="font-size:0.85em;color:var(--text-light);">В каждом сете — 9 терминов. Сопоставь их с правильными определениями.</p>
+                    <button class="btn" onclick="showSetSelector()">Начать испытание</button>
+                </div>
+            </div>
+
+            <!-- Screen: Set Selector -->
+            <div class="screen" id="screenSetSelector">
+                <h2 style="text-align:center;color:var(--lapis);font-variant:small-caps;letter-spacing:1px;">Выбери свиток</h2>
+                <p style="text-align:center;color:var(--text-light);">Пройди все 6 сетов, чтобы открыть следующие этапы.</p>
+                <div class="set-grid" id="setGrid"></div>
+                <div class="nav-buttons">
+                    <button class="btn small" onclick="showStart()">Назад</button>
+                </div>
+            </div>
+
+            <!-- Screen: Matching Game -->
+            <div class="screen" id="screenMatching">
+                <h2 style="text-align:center;color:var(--lapis);font-variant:small-caps;letter-spacing:1px;" id="matchingTitle">Сет 1</h2>
+                <p style="text-align:center;color:var(--text-light);">Нажми на термин слева, затем на определение справа (или наоборот).</p>
+                <div class="feedback-bar" id="matchFeedback"></div>
+                <div class="matching-container" id="matchingContainer"></div>
+                <div class="nav-buttons">
+                    <button class="btn small" onclick="showSetSelector()">К наборам</button>
+                </div>
+            </div>
+
+            <!-- Screen: Events Stage Selector -->
+            <div class="screen" id="screenEvents">
+                <h2 style="text-align:center;color:var(--lapis);font-variant:small-caps;letter-spacing:1px;">🌍 Карта Древнего Мира</h2>
+                <p style="text-align:center;color:var(--text-light);">Выбери цивилизацию для проверки знаний о событиях.</p>
+                <div class="set-grid" id="eventsGrid"></div>
+                <div class="nav-buttons">
+                    <button class="btn small" onclick="showSetSelector()">К наборам определений</button>
+                </div>
+            </div>
+
+            <!-- Screen: Event Game (Chronology / Odd-one-out) -->
+            <div class="screen" id="screenEventGame">
+                <div class="event-stage" id="eventStageContent"></div>
+                <div class="nav-buttons">
+                    <button class="btn small" onclick="showEventsSelector()">К выбору цивилизации</button>
+                </div>
+            </div>
+
+            <!-- Screen: Swipe -->
+            <div class="screen" id="screenSwipe">
+                <h2 style="text-align:center;color:var(--lapis);font-variant:small-caps;letter-spacing:1px;">🪞 Зеркало Природы</h2>
+                <p style="text-align:center;color:var(--text-light);">Верно ли утверждение? Нажми ✓ (Да) или ✗ (Нет).</p>
+                <div id="swipeContainer"></div>
+                <div class="nav-buttons">
+                    <button class="btn small" onclick="showEventsSelector()">Пропустить</button>
+                </div>
+            </div>
+
+            <!-- Screen: Final -->
+            <div class="screen" id="screenFinal">
+                <div class="final-screen">
+                    <div class="trophy">🏆</div>
+                    <h2>Великий Хранитель Знаний!</h2>
+                    <p>Ты прошёл все испытания и восстановил Архив Древнего Мира!</p>
+                    <div class="final-stats">
+                        <div class="stat-box">
+                            <div class="stat-num" id="finalDefs">0/54</div>
+                            <div class="stat-label">Определений</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="finalEvents">0/9</div>
+                            <div class="stat-label">Цивилизаций</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="finalSwipe">0/9</div>
+                            <div class="stat-label">Зеркало Природы</div>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="restartGame()">Пройти заново</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA ====================
+
+        const definitionSets = [{
+            id: 1,
+            title: 'Сет 1: Земли Фараонов и Поднебесная',
+            icon: '🏛️',
+            terms: [
+                { term: 'Фараон', def: 'Правитель Древнего Египта.' },
+                { term: 'Мемфис', def: 'Первая столица объединённого Верхнего и Нижнего Египта.' },
+                { term: 'Фивы', def: 'Одна из столиц Древнего Египта.' },
+                { term: 'Осирис', def: 'Бог, правитель загробного царства в древнеегипетской мифологии.' },
+                { term: 'Пирамиды',
+                    def: 'Древнеегипетские культовые сооружения. Фараоны Древнего Египта строили себе гробницы в виде пирамид.' },
+                { term: 'Поднебесная',
+                    def: 'Термин, который использовался для обозначения территории, на которую распространялась власть китайского императора.' },
+                { term: '«Сын неба»', def: 'Один из титулов правителей Древнего Китая (Поднебесной).' },
+                { term: 'Конфуцианство',
+                    def: 'Учение древнего китайского мудреца Конфуция, главное в котором — правила поведения человека.' },
+                { term: 'Великий шёлковый путь',
+                    def: 'Караванный путь, связывавший в древности территорию Китая со Средиземноморьем.' },
+            ]
+        }, {
+            id: 2,
+            title: 'Сет 2: Пантеон и быт',
+            icon: '🐱',
+            terms: [
+                { term: 'Мумия',
+                    def: 'Неразлагающееся мёртвое тело, подвергавшееся специальной обработке. Искусство мумификации достигло особого развития в Древнем Египте.' },
+                { term: 'Иштар', def: 'Богиня плодородия и любви в Древнем Междуречье.' },
+                { term: 'Бумага', def: 'Материал для письма, изобретённый в Древнем Китае.' },
+                { term: 'Компас', def: 'Прибор, служащий для ориентирования относительно сторон света. Изобретён в Древнем Китае.' },
+                { term: 'Иероглиф',
+                    def: 'Знак древнекитайского письма. Древние китайцы должны были запомнить тысячи иероглифов, означавших отдельные слова.' },
+                { term: 'Анубис',
+                    def: 'Божество Древнего Египта, проводник душ умерших в загробный мир. Обычно его изображали с головой шакала и телом человека.' },
+                { term: 'Геб', def: 'Бог Земли, изображён в виде мужчины с головой змеи.' },
+                { term: 'Нут', def: 'Богиня Неба, изображалась в виде женщины или коровы с телом, усыпанным звёздами.' },
+                { term: 'Амон-Ра', def: 'Бог солнца, главный бог древних египтян.' },
+            ]
+        }, {
+            id: 3,
+            title: 'Сет 3: Герои, боги и чудовища',
+            icon: '⚡',
+            terms: [
+                { term: 'Акрополь',
+                    def: 'В переводе с греческого «верхний город», место, где возводились храмы в честь богов.' },
+                { term: 'Парфенон', def: 'Храм Афины-Девы на афинском Акрополе.' },
+                { term: 'Циклоп', def: 'Одноглазый великан в древнегреческой мифологии.' },
+                { term: 'Минотавр',
+                    def: 'В греческой мифологии чудовище, обитавшее в Лабиринте на острове Крит.' },
+                { term: 'Зевс',
+                    def: 'В древнегреческой мифологии бог неба, грома и молний, ведающий всем миром.' },
+                { term: 'Скрижали',
+                    def: 'Каменные доски с 10 заповедями, вручённые Моисею Богом на горе Синай.' },
+                { term: 'Ветхий Завет',
+                    def: 'Древнейшая часть Библии, священная книга евреев, а также христиан.' },
+                { term: 'Филистимляне',
+                    def: 'Народ, населявший в древности прибрежные равнины Палестины, который по библейским сказаниям был главным врагом израильтян.' },
+                { term: 'Десять заповедей',
+                    def: 'В Ветхом Завете десять обязательных правил, которые Бог открыл Моисею.' },
+            ]
+        }, {
+            id: 4,
+            title: 'Сет 4: Воины, строители и мудрецы',
+            icon: '⚔️',
+            terms: [
+                { term: 'Фаланга',
+                    def: 'Боевой порядок построения пехоты в Древней Греции и в Древней Македонии.' },
+                { term: 'Гладиаторы',
+                    def: 'Обученные владению оружием рабы, бои которых были одним из любимых развлечений древних римлян.' },
+                { term: 'Лаконичная речь',
+                    def: 'Умение говорить кратко и точно, особо ценимое в Древней Спарте (по области Лаконика).' },
+                { term: 'Сенат',
+                    def: 'Сначала совет старейшин в Древнем Риме. Высший орган власти в республиканском Риме.' },
+                { term: 'Ше́ду',
+                    def: 'Статуи человекоголовых крылатых львов и быков, охранявших входы во дворцы ассирийских царей.' },
+                { term: 'Брахманы', def: 'Высшая варна в Древней Индии, жрецы.' },
+                { term: 'Санскрит',
+                    def: 'Древний литературный язык Индии; древнейшая сохранившаяся до наших дней форма некогда единого языка индоевропейцев.' },
+                { term: '«Неприкасаемые»',
+                    def: 'Низшие слои древнеиндийского общества. Неприкасаемые не входили в систему четырёх варн.' },
+                { term: 'Шахматы', def: 'Игра для царей, придуманная в Древней Индии.' },
+            ]
+        }, {
+            id: 5,
+            title: 'Сет 5: Власть и города империй',
+            icon: '👑',
+            terms: [
+                { term: 'Народный трибун',
+                    def: 'Выборная должность в Древнем Риме, занимающий её должен был обеспечить правовую защиту простого народа.' },
+                { term: 'Ликторы',
+                    def: 'Должностные лица при высших римских магистратах. Римляне в этом подражали этрускам.' },
+                { term: 'Триумф', def: 'Торжественный въезд в Рим полководца-победителя.' },
+                { term: 'Этруски',
+                    def: 'Древние племена, населявшие северо-запад Апеннинского полуострова. Создали развитую культуру, предшествовавшую римской.' },
+                { term: '«Царь царей»', def: 'Титул монархов Древней Персии.' },
+                { term: 'Сатрапия',
+                    def: 'В Персидской империи область, во главе которой стоял назначенный царём управляющий — сатрап.' },
+                { term: 'Царская дорога',
+                    def: 'Широкая мощёная дорога, соединявшая крупнейшие города Персидской державы.' },
+                { term: 'Тир',
+                    def: 'Древний финикийский город, игравший ведущую роль в средиземноморской торговле.' },
+                { term: 'Пурпур',
+                    def: 'Краска лилово-красного цвета, получаемая из моллюсков. Её первыми открыли финикийцы.' },
+            ]
+        }, {
+            id: 6,
+            title: 'Сет 6: Реки, книги и герои',
+            icon: '📚',
+            terms: [
+                { term: 'Библиотека глиняных книг',
+                    def: 'Библиотека царя Ашшурбанапала, состоящая из глиняных табличек с клинописными текстами.' },
+                { term: 'Пирей', def: 'Порт Афинского полиса, соединённый с городом длинными стенами.' },
+                { term: 'Агора',
+                    def: 'Рыночная площадь в древнегреческих городах, центр общественной и деловой жизни.' },
+                { term: 'Библ', def: 'Древний финикийский город, один из крупнейших портов древности.' },
+                { term: 'Тигр',
+                    def: 'Одна из двух основных рек Месопотамии. На берегу Тигра располагалась столица Ассирии Ниневия.' },
+                { term: 'Ганг',
+                    def: 'Одна из крупнейших рек Индии. Считается священной рекой для индуистов.' },
+                { term: 'Карма',
+                    def: 'Одно из основных понятий древних индийских религий. Общая сумма поступков, определяющая характер нового рождения.' },
+                { term: '«Рамаяна»',
+                    def: 'Древнеиндийская поэма, один из важнейших священных текстов индуизма.' },
+                { term: 'Буддисты',
+                    def: 'Последователи одной из трёх мировых религий, зародившейся на территории Древней Индии.' },
+            ]
+        }];
+
+        const eventStages = [{
+            civilization: 'Древний Египет',
+            type: 'chronology',
+            instruction: 'Расставь события по порядку от самого раннего к самому позднему.',
+            events: [
+                'Орошение полей у берегов Нила',
+                'Образование единого государства в долине Нила',
+                'Строительство пирамиды фараона Хеопса',
+                'Правление Эхнатона',
+                'Военные походы фараонов (Тутмос III, Рамзес II)',
+            ],
+            correctOrder: [0, 1, 2, 3, 4],
+        }, {
+            civilization: 'Древний Китай',
+            type: 'chronology',
+            instruction: 'Расставь события по порядку от самого раннего к самому позднему.',
+            events: [
+                'Возникновение конфуцианства',
+                'Изучение заветов Конфуция',
+                'Правление Цинь Шихуана',
+                'Строительство Великой стены',
+                'Защита страны от набегов гуннов',
+            ],
+            correctOrder: [0, 1, 2, 3, 4],
+        }, {
+            civilization: 'Древняя Греция',
+            type: 'odd',
+            instruction: 'Найди событие, которое НЕ относится к Древней Греции.',
+            events: [
+                'Создание поэм «Илиада» и «Одиссея»',
+                'Проведение Олимпийских игр',
+                'Реформы Солона',
+                'Разрушение Карфагена',
+                'Троянская война',
+                'Саламинское сражение',
+            ],
+            oddIndex: 3,
+        }, {
+            civilization: 'Древний Рим',
+            type: 'odd',
+            instruction: 'Найди событие, которое НЕ относится к Древнему Риму.',
+            events: [
+                'Основание города на семи холмах',
+                'Противостояние между патрициями и плебеями',
+                'Захват власти Юлием Цезарем',
+                'Проведение Олимпийских игр',
+                'Разрушение Карфагена',
+                '«Пиррова победа»',
+            ],
+            oddIndex: 3,
+        }, {
+            civilization: 'Древняя Палестина',
+            type: 'chronology',
+            instruction: 'Расставь события в хронологическом порядке.',
+            events: [
+                'Вручение Моисею скрижалей',
+                'Осада Иерихона',
+                'Подвиги Самсона в борьбе с филистимлянами',
+                'Поединок Давида и Голиафа',
+                'Строительство храма царя Соломона',
+            ],
+            correctOrder: [0, 1, 2, 3, 4],
+        }, {
+            civilization: 'Древняя Индия',
+            type: 'chronology',
+            instruction: 'Расставь события в хронологическом порядке.',
+            events: [
+                'Развитие земледелия на берегах Ганга',
+                'Разделение общества на варны',
+                'Легенда о принце Гаутаме',
+                'Зарождение буддизма',
+                'Правление царя Ашоки',
+            ],
+            correctOrder: [0, 1, 2, 3, 4],
+        }, {
+            civilization: 'Вавилонское царство',
+            type: 'odd',
+            instruction: 'Найди событие, которое НЕ относится к Вавилонскому царству.',
+            events: [
+                'Правление царя Навуходоносора II',
+                'Жизнь по законам царя Хаммурапи',
+                'Поклонение богу Солнца Шамашу',
+                'Создание библиотеки глиняных книг',
+            ],
+            oddIndex: 3,
+        }, {
+            civilization: 'Ассирийское государство',
+            type: 'odd',
+            instruction: 'Найди событие, которое НЕ относится к Ассирии.',
+            events: [
+                'Сожжение Ниневии',
+                'Создание библиотеки царя Ашшурбанапала',
+                'Создание библиотеки глиняных книг',
+                'Строительство храма царя Соломона',
+            ],
+            oddIndex: 3,
+        }, {
+            civilization: 'Персидская держава',
+            type: 'chronology',
+            instruction: 'Расставь события в хронологическом порядке.',
+            events: [
+                'Завоевания Кира Великого',
+                'Гибель Кира Великого',
+                'Правление Дария I',
+                'Внутренняя политика Дария I',
+                'Марафонская битва',
+            ],
+            correctOrder: [0, 1, 2, 3, 4],
+        }];
+
+        const swipeData = [{
+            statement: 'Жители Древнего Китая выращивали рис в долине реки Хуанхэ благодаря наличию заливных лугов.',
+            answer: true,
+            civilization: 'Древний Китай',
+        }, {
+            statement: 'Основой хозяйства Древней Палестины было строительство из глиняных кирпичей, так как почва была богата глиной.',
+            answer: false,
+            civilization: 'Древняя Палестина',
+            explanation: 'Это описание Вавилона, а в Палестине занимались скотоводством и земледелием.',
+        }, {
+            statement: 'Каменистая почва Древней Греции лучше всего подходила для выращивания оливок и винограда, что способствовало производству масла и вина.',
+            answer: true,
+            civilization: 'Древняя Греция',
+        }, {
+            statement: 'Наличие залежей железной руды в горах Ассирии привело к тому, что ассирийцы первыми освоили плавку железа для создания оружия.',
+            answer: true,
+            civilization: 'Ассирия',
+        }, {
+            statement: 'Разливы Нила удобряли почву илом, что сделало земледелие основным занятием древних египтян.',
+            answer: true,
+            civilization: 'Древний Египет',
+        }, {
+            statement: 'Финикийцы развили морскую торговлю и экспорт леса, потому что их города находились на берегу моря, а вокруг росло много леса.',
+            answer: true,
+            civilization: 'Финикия',
+        }, {
+            statement: 'Персидская держава была расположена в плодородных долинах рек, поэтому основой хозяйства было земледелие.',
+            answer: false,
+            civilization: 'Персидская держава',
+            explanation: 'Значительная часть Персии — пустыни, поэтому основой было скотоводство и торговля.',
+        }, {
+            statement: 'В Древней Индии влажный климат, много рек и плодородные почвы способствовали развитию земледелия.',
+            answer: true,
+            civilization: 'Древняя Индия',
+        }, {
+            statement: 'Древний Рим располагался на Апеннинском полуострове с плодородными землями, что способствовало развитию земледелия.',
+            answer: true,
+            civilization: 'Древний Рим',
+        }];
+
+        // ==================== STATE ====================
+        let completedSets = new Set();
+        let completedEvents = new Set();
+        let completedSwipe = new Set();
+        let currentMatchingSet = null;
+        let selectedTerm = null;
+        let selectedDef = null;
+        let matchedInCurrentSet = 0;
+
+        let currentEventIndex = null;
+        let eventTimelineSlots = [];
+        let eventPoolUsed = [];
+        let selectedChip = null; // <--- ГЛОБАЛЬНАЯ переменная для хронологии
+
+        let currentSwipeIndex = 0;
+        let swipeRemaining = [];
+
+        function updateProgress() {
+            const setsProgress = (completedSets.size / 6) * 33.33;
+            const eventsProgress = (completedEvents.size / 9) * 33.33;
+            const swipeProgress = (completedSwipe.size / 9) * 33.33;
+            const total = Math.min(100, Math.round(setsProgress + eventsProgress + swipeProgress));
+            document.getElementById('progressBar').style.width = total + '%';
+            document.getElementById('progressPercent').textContent = total + '%';
+            if (total >= 100 && completedSets.size >= 6 && completedEvents.size >= 9 && completedSwipe.size >= 9) {
+                showFinal();
+            }
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById(id);
+            if (screen) screen.classList.add('active');
+        }
+
+        function showStart() {
+            showScreen('screenStart');
+        }
+
+        function showSetSelector() {
+            showScreen('screenSetSelector');
+            renderSetGrid();
+        }
+
+        function showMatching(setIndex) {
+            if (completedSets.has(setIndex)) return;
+            currentMatchingSet = setIndex;
+            selectedTerm = null;
+            selectedDef = null;
+            matchedInCurrentSet = 0;
+            document.getElementById('matchFeedback').innerHTML = '';
+            document.getElementById('matchFeedback').className = 'feedback-bar';
+            document.getElementById('matchingTitle').textContent = definitionSets[setIndex].title;
+            showScreen('screenMatching');
+            renderMatchingGame(setIndex);
+        }
+
+        function showEventsSelector() {
+            if (completedSets.size < 6) {
+                alert('Сначала пройди все 6 сетов определений, чтобы открыть карту мира!');
+                showSetSelector();
+                return;
+            }
+            showScreen('screenEvents');
+            renderEventsGrid();
+        }
+
+        function showEventGame(eventIndex) {
+            if (completedEvents.has(eventIndex)) return;
+            currentEventIndex = eventIndex;
+            const stage = eventStages[eventIndex];
+            eventTimelineSlots = [];
+            eventPoolUsed = [];
+            selectedChip = null;
+            showScreen('screenEventGame');
+            renderEventGame(stage);
+        }
+
+        function showSwipeGame() {
+            if (completedSets.size < 6) {
+                alert('Сначала пройди все 6 сетов определений!');
+                showSetSelector();
+                return;
+            }
+            swipeRemaining = swipeData.map((s, i) => i).filter(i => !completedSwipe.has(i));
+            if (swipeRemaining.length === 0) {
+                completedSwipe = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+                updateProgress();
+                alert('Все утверждения Зеркала Природы пройдены!');
+                showEventsSelector();
+                return;
+            }
+            currentSwipeIndex = 0;
+            showScreen('screenSwipe');
+            renderSwipeCard();
+        }
+
+        function showFinal() {
+            showScreen('screenFinal');
+            document.getElementById('finalDefs').textContent = (completedSets.size * 9) + '/54';
+            document.getElementById('finalEvents').textContent = completedEvents.size + '/9';
+            document.getElementById('finalSwipe').textContent = completedSwipe.size + '/9';
+        }
+
+        function renderSetGrid() {
+            const grid = document.getElementById('setGrid');
+            grid.innerHTML = '';
+            definitionSets.forEach((set, i) => {
+                const card = document.createElement('div');
+                card.className = 'set-card';
+                if (completedSets.has(i)) card.classList.add('completed');
+                card.innerHTML = `
+                    <div class="set-icon">${set.icon}</div>
+                    <div class="set-title">${set.title}</div>
+                `;
+                card.addEventListener('click', () => {
+                    if (!completedSets.has(i)) showMatching(i);
+                });
+                grid.appendChild(card);
+            });
+            if (completedSets.size >= 6) {
+                const eventsCard = document.createElement('div');
+                eventsCard.className = 'set-card';
+                eventsCard.innerHTML = '<div class="set-icon">🌍</div><div class="set-title">События цивилизаций</div>';
+                eventsCard.addEventListener('click', showEventsSelector);
+                grid.appendChild(eventsCard);
+
+                const swipeCard = document.createElement('div');
+                swipeCard.className = 'set-card';
+                swipeCard.innerHTML = '<div class="set-icon">🪞</div><div class="set-title">Зеркало Природы</div>';
+                swipeCard.addEventListener('click', showSwipeGame);
+                grid.appendChild(swipeCard);
+            }
+        }
+
+        function renderMatchingGame(setIndex) {
+            const container = document.getElementById('matchingContainer');
+            const set = definitionSets[setIndex];
+            const shuffledDefs = [...set.terms].sort(() => Math.random() - 0.5);
+            container.innerHTML = `
+                <div class="matching-column" id="termsColumn">
+                    <h3>Термины</h3>
+                    ${set.terms.map((t, i) => `<div class="match-item term-item" data-term-index="${i}" id="term-${i}">${t.term}</div>`).join('')}
+                </div>
+                <div class="matching-column" id="defsColumn">
+                    <h3>Определения</h3>
+                    ${shuffledDefs.map((t, i) => `<div class="match-item def-item" data-def-original-index="${set.terms.indexOf(t)}" id="def-${i}">${t.def}</div>`).join('')}
+                </div>
+            `;
+            container.querySelectorAll('.term-item').forEach(el => {
+                el.addEventListener('click', () => onTermClick(el, setIndex));
+            });
+            container.querySelectorAll('.def-item').forEach(el => {
+                el.addEventListener('click', () => onDefClick(el, setIndex));
+            });
+            selectedTerm = null;
+            selectedDef = null;
+        }
+
+        function onTermClick(el, setIndex) {
+            if (el.classList.contains('matched')) return;
+            document.querySelectorAll('.term-item').forEach(e => e.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedTerm = el;
+            if (selectedDef) tryMatch(setIndex);
+        }
+
+        function onDefClick(el, setIndex) {
+            if (el.classList.contains('matched')) return;
+            document.querySelectorAll('.def-item').forEach(e => e.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedDef = el;
+            if (selectedTerm) tryMatch(setIndex);
+        }
+
+        function tryMatch(setIndex) {
+            const termIndex = parseInt(selectedTerm.dataset.termIndex);
+            const defOrigIndex = parseInt(selectedDef.dataset.defOriginalIndex);
+            const feedback = document.getElementById('matchFeedback');
+            if (termIndex === defOrigIndex) {
+                selectedTerm.classList.add('matched');
+                selectedDef.classList.add('matched');
+                selectedTerm.classList.remove('selected');
+                selectedDef.classList.remove('selected');
+                selectedTerm = null;
+                selectedDef = null;
+                matchedInCurrentSet++;
+                feedback.innerHTML = '✅ Верно! Отличное сопоставление.';
+                feedback.className = 'feedback-bar success';
+                if (matchedInCurrentSet >= 9) {
+                    completedSets.add(setIndex);
+                    updateProgress();
+                    feedback.innerHTML = '🎉 Все 9 терминов сопоставлены! Сет пройден!';
+                    setTimeout(() => showSetSelector(), 1500);
+                }
+            } else {
+                selectedTerm.classList.add('wrong-flash');
+                selectedDef.classList.add('wrong-flash');
+                feedback.innerHTML = '❌ Неверно. Попробуй другую пару.';
+                feedback.className = 'feedback-bar error';
+                setTimeout(() => {
+                    selectedTerm.classList.remove('wrong-flash', 'selected');
+                    selectedDef.classList.remove('wrong-flash', 'selected');
+                    selectedTerm = null;
+                    selectedDef = null;
+                }, 500);
+            }
+        }
+
+        function renderEventsGrid() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = '';
+            eventStages.forEach((stage, i) => {
+                const card = document.createElement('div');
+                card.className = 'set-card';
+                if (completedEvents.has(i)) card.classList.add('completed');
+                card.innerHTML = `
+                    <div class="set-icon">${i < 2 ? '🏛️' : i < 4 ? '⚔️' : i < 6 ? '📜' : '🏺'}</div>
+                    <div class="set-title">${stage.civilization}</div>
+                    <div style="font-size:0.8em;color:var(--text-light);">${stage.type === 'chronology' ? 'Хронология' : 'Найди лишнее'}</div>
+                `;
+                card.addEventListener('click', () => {
+                    if (!completedEvents.has(i)) showEventGame(i);
+                });
+                grid.appendChild(card);
+            });
+            const swipeCard = document.createElement('div');
+            swipeCard.className = 'set-card';
+            swipeCard.innerHTML = '<div class="set-icon">🪞</div><div class="set-title">Зеркало Природы</div>';
+            swipeCard.addEventListener('click', showSwipeGame);
+            grid.appendChild(swipeCard);
+        }
+
+        // ==================== EVENT GAME (ИСПРАВЛЕНО) ====================
+        function renderEventGame(stage) {
+            const container = document.getElementById('eventStageContent');
+            if (stage.type === 'chronology') {
+                eventTimelineSlots = new Array(stage.events.length).fill(null);
+                eventPoolUsed = new Array(stage.events.length).fill(false);
+                selectedChip = null;
+                container.innerHTML = `
+                    <h2>📅 ${stage.civilization}</h2>
+                    <p class="event-subtitle">${stage.instruction}</p>
+                    <div class="feedback-bar" id="chronoFeedback"></div>
+                    <p style="text-align:center;color:var(--text-light);font-size:0.85em;">
+                        Нажми на событие внизу, затем на нужную ячейку на временной шкале.<br>
+                        <span class="reset-link" id="resetChrono">🔄 Сбросить всё и попробовать заново</span>
+                    </p>
+                    <div class="timeline" id="timelineSlots">
+                        ${stage.events.map((_, i) => `<div class="timeline-slot" data-slot="${i}" id="slot-${i}">Ячейка ${i + 1}</div>`).join('')}
+                    </div>
+                    <div class="event-pool" id="eventPool">
+                        ${stage.events.map((e, i) => `<div class="event-chip" data-event-index="${i}" id="chip-${i}">${e}</div>`).join('')}
+                    </div>
+                `;
+
+                // Кнопка сброса
+                document.getElementById('resetChrono').addEventListener('click', () => {
+                    resetChronology(stage);
+                });
+
+                // Обработчики для фишек событий
+                container.querySelectorAll('.event-chip').forEach(chip => {
+                    chip.addEventListener('click', () => {
+                        // Если фишка уже использована (в ячейке) — игнорируем
+                        if (chip.classList.contains('used')) return;
+
+                        // Если эта фишка уже выбрана — снимаем выделение
+                        if (selectedChip === chip) {
+                            chip.classList.remove('selected');
+                            selectedChip = null;
+                            return;
+                        }
+
+                        // Выбираем новую фишку
+                        container.querySelectorAll('.event-chip').forEach(c => c.classList.remove('selected'));
+                        chip.classList.add('selected');
+                        selectedChip = chip;
+                    });
+                });
+
+                // Обработчики для ячеек timeline
+                container.querySelectorAll('.timeline-slot').forEach(slot => {
+                    slot.addEventListener('click', () => {
+                        const slotIndex = parseInt(slot.dataset.slot);
+
+                        // Если в ячейке уже есть событие — возвращаем его обратно в пул
+                        if (eventTimelineSlots[slotIndex] !== null) {
+                            const oldEventIndex = eventTimelineSlots[slotIndex];
+                            returnEventToPool(oldEventIndex);
+                            eventTimelineSlots[slotIndex] = null;
+                            slot.textContent = 'Ячейка ' + (slotIndex + 1);
+                            slot.classList.remove('filled', 'wrong-slot');
+                            // Очищаем сообщение об ошибке
+                            const fb = document.getElementById('chronoFeedback');
+                            if (fb) { fb.innerHTML = '';
+                                fb.className = 'feedback-bar'; }
+                        }
+
+                        // Если выбрана фишка — помещаем её в ячейку
+                        if (selectedChip) {
+                            const eventIndex = parseInt(selectedChip.dataset.eventIndex);
+                            eventTimelineSlots[slotIndex] = eventIndex;
+                            eventPoolUsed[eventIndex] = true;
+                            selectedChip.classList.add('used');
+                            selectedChip.classList.remove('selected');
+                            selectedChip = null;
+                            slot.textContent = stage.events[eventIndex];
+                            slot.classList.add('filled');
+                            slot.classList.remove('wrong-slot');
+                            // Очищаем сообщение об ошибке
+                            const fb = document.getElementById('chronoFeedback');
+                            if (fb) { fb.innerHTML = '';
+                                fb.className = 'feedback-bar'; }
+                        }
+
+                        // Проверяем, все ли ячейки заполнены
+                        if (eventTimelineSlots.every(s => s !== null)) {
+                            checkChronology(stage);
+                        }
+                    });
+                });
+            } else if (stage.type === 'odd') {
+                container.innerHTML = `
+                    <h2>🔍 ${stage.civilization}</h2>
+                    <p class="event-subtitle">${stage.instruction}</p>
+                    <div class="feedback-bar" id="oddFeedback"></div>
+                    <div class="odd-grid" id="oddGrid">
+                        ${stage.events.map((e, i) => `<div class="odd-card" data-index="${i}" id="odd-${i}">${e}</div>`).join('')}
+                    </div>
+                `;
+                container.querySelectorAll('.odd-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const index = parseInt(card.dataset.index);
+                        const feedback = document.getElementById('oddFeedback');
+                        if (index === stage.oddIndex) {
+                            card.classList.add('correct-remove');
+                            feedback.innerHTML = '✅ Верно! Это событие из другой цивилизации.';
+                            feedback.className = 'feedback-bar success';
+                            completedEvents.add(currentEventIndex);
+                            updateProgress();
+                            setTimeout(() => showEventsSelector(), 1500);
+                        } else {
+                            card.classList.add('wrong-flash');
+                            feedback.innerHTML = '❌ Это событие относится к данной цивилизации. Попробуй ещё.';
+                            feedback.className = 'feedback-bar error';
+                            setTimeout(() => card.classList.remove('wrong-flash'), 500);
+                        }
+                    });
+                });
+            }
+        }
+
+        function returnEventToPool(eventIndex) {
+            // Возвращает фишку события обратно в пул доступных
+            eventPoolUsed[eventIndex] = false;
+            const chip = document.getElementById('chip-' + eventIndex);
+            if (chip) {
+                chip.classList.remove('used', 'selected');
+            }
+            // Если эта фишка была выбрана — сбрасываем
+            if (selectedChip && parseInt(selectedChip.dataset.eventIndex) === eventIndex) {
+                selectedChip.classList.remove('selected');
+                selectedChip = null;
+            }
+        }
+
+        function resetChronology(stage) {
+            // Полный сброс хронологии
+            eventTimelineSlots = new Array(stage.events.length).fill(null);
+            eventPoolUsed = new Array(stage.events.length).fill(false);
+            selectedChip = null;
+
+            // Очищаем ячейки
+            document.querySelectorAll('.timeline-slot').forEach((slot, i) => {
+                slot.textContent = 'Ячейка ' + (i + 1);
+                slot.classList.remove('filled', 'wrong-slot');
+            });
+
+            // Очищаем фишки
+            document.querySelectorAll('.event-chip').forEach(chip => {
+                chip.classList.remove('used', 'selected');
+            });
+
+            // Очищаем сообщение
+            const fb = document.getElementById('chronoFeedback');
+            if (fb) { fb.innerHTML = '';
+                fb.className = 'feedback-bar'; }
+        }
+
+        function checkChronology(stage) {
+            const feedback = document.getElementById('chronoFeedback');
+            const isCorrect = stage.correctOrder.every((val, i) => eventTimelineSlots[i] === val);
+
+            if (isCorrect) {
+                feedback.innerHTML = '🎉 Безупречно! Хронология верна.';
+                feedback.className = 'feedback-bar success';
+                // Блокируем дальнейшие изменения
+                document.querySelectorAll('.event-chip').forEach(chip => {
+                    chip.style.pointerEvents = 'none';
+                });
+                document.querySelectorAll('.timeline-slot').forEach(slot => {
+                    slot.style.pointerEvents = 'none';
+                });
+                completedEvents.add(currentEventIndex);
+                updateProgress();
+                setTimeout(() => showEventsSelector(), 1500);
+            } else {
+                feedback.innerHTML = '❌ Порядок неверен. Ты можешь исправить: нажми на ячейку чтобы вернуть событие, затем выбери другое.';
+                feedback.className = 'feedback-bar error';
+                // Подсвечиваем неправильные ячейки
+                document.querySelectorAll('.timeline-slot').forEach((slot, i) => {
+                    if (eventTimelineSlots[i] !== stage.correctOrder[i]) {
+                        slot.classList.add('wrong-slot');
+                    } else {
+                        slot.classList.remove('wrong-slot');
+                    }
+                });
+                // ВАЖНО: НЕ блокируем фишки и ячейки — даём пользователю исправить
+            }
+        }
+
+        // ==================== SWIPE GAME ====================
+        function renderSwipeCard() {
+            const container = document.getElementById('swipeContainer');
+            if (swipeRemaining.length === 0 || currentSwipeIndex >= swipeRemaining.length) {
+                swipeRemaining.forEach(i => completedSwipe.add(i));
+                updateProgress();
+                container.innerHTML = '<p style="text-align:center;padding:20px;">✅ Все утверждения пройдены!</p>';
+                return;
+            }
+            const dataIndex = swipeRemaining[currentSwipeIndex];
+            const data = swipeData[dataIndex];
+            container.innerHTML = `
+                <div class="swipe-card" id="swipeCard">
+                    <p style="color:var(--lapis);font-weight:bold;margin-bottom:10px;">${data.civilization}</p>
+                    <p>${data.statement}</p>
+                    <p style="font-size:0.8em;margin-top:10px;color:var(--text-light);">Это правда или заблуждение?</p>
+                </div>
+                <div class="swipe-buttons">
+                    <button class="swipe-btn no" onclick="swipeAnswer(false)" title="Нет (Заблуждение)">✗</button>
+                    <button class="swipe-btn yes" onclick="swipeAnswer(true)" title="Да (Правда)">✓</button>
+                </div>
+                <div class="swipe-counter">Утверждение ${currentSwipeIndex + 1} из ${swipeRemaining.length}</div>
+                <div class="feedback-bar" id="swipeFeedback"></div>
+            `;
+        }
+
+        function swipeAnswer(userAnswer) {
+            const dataIndex = swipeRemaining[currentSwipeIndex];
+            const data = swipeData[dataIndex];
+            const card = document.getElementById('swipeCard');
+            const feedback = document.getElementById('swipeFeedback');
+            if (!card || !feedback) return;
+
+            if (userAnswer === data.answer) {
+                feedback.innerHTML = '✅ Верно!';
+                feedback.className = 'feedback-bar success';
+                completedSwipe.add(dataIndex);
+                updateProgress();
+                if (userAnswer) {
+                    card.classList.add('swipe-right');
+                } else {
+                    card.classList.add('swipe-left');
+                }
+                setTimeout(() => {
+                    currentSwipeIndex++;
+                    if (currentSwipeIndex >= swipeRemaining.length) {
+                        swipeRemaining.forEach(i => completedSwipe.add(i));
+                        updateProgress();
+                        document.getElementById('swipeContainer').innerHTML =
+                            '<p style="text-align:center;padding:20px;">🎉 Все утверждения Зеркала Природы пройдены!</p>';
+                    } else {
+                        renderSwipeCard();
+                    }
+                }, 400);
+            } else {
+                feedback.innerHTML = '❌ Ошибка! ' + (data.explanation || '');
+                feedback.className = 'feedback-bar error';
+                card.classList.add('wrong-flash');
+                setTimeout(() => card.classList.remove('wrong-flash'), 500);
+            }
+        }
+
+        function restartGame() {
+            completedSets = new Set();
+            completedEvents = new Set();
+            completedSwipe = new Set();
+            currentMatchingSet = null;
+            selectedTerm = null;
+            selectedDef = null;
+            matchedInCurrentSet = 0;
+            currentEventIndex = null;
+            eventTimelineSlots = [];
+            eventPoolUsed = [];
+            selectedChip = null;
+            currentSwipeIndex = 0;
+            swipeRemaining = [];
+            updateProgress();
+            showStart();
+        }
+
+        function init() {
+            updateProgress();
+            showStart();
+        }
+
+        init();
+        console.log('🏛️ Хроники Древнего Мира: Путь Хранителя — приложение готово!');
+        console.log('✅ Исправлена ошибка с блокировкой карточек в хронологии.');
+    </script>
+</body>
+</html>
